@@ -6,7 +6,7 @@ Captação de alunos para **primeira habilitação**, **adição de categoria** 
 - **Assistente de pré-cadastro** (estilo WhatsApp): conversa guiada que monta a mensagem e abre o WhatsApp da Fernanda.
 - **Formulário** alternativo, categorias interativas, passo a passo animado, estados clicáveis.
 - **Página de memes** (`memes.html`): cada vídeo fica no site por **72 horas** e some sozinho.
-- **Google Analytics 4** (`G-KXY665JVME`) e **Pixel da Meta** (`1101102572523090`), carregados só depois do "Aceitar" no aviso de cookies (LGPD + Consent Mode v2).
+- **Google Analytics 4** (`G-NLT19T5M0P`) e **Pixel da Meta** (`1101102572523090`), carregados só depois do "Aceitar" no aviso de cookies (LGPD + Consent Mode v2).
 - Eventos medidos: `generate_lead` (Pixel: Lead), `contact` (Pixel: Contact), `share`, `click_social`, `chat_open`, `view_memes`.
 - SEO: `sitemap.xml`, `robots.txt`, dados estruturados (negócio + FAQ), Open Graph, manifest (ícone de app).
 
