@@ -30,3 +30,8 @@ A mesma Action apaga do site o que passou de 72 horas.
 
 ## Publicação
 Render (Static Site) ligado a este repositório: cada commit na `main` publica sozinho.
+- Domínio: **https://fernandacnh.com.br** (DNS no Cloudflare, registro no Registro.br).
+- O Render roda `bash build.sh`, que copia só os arquivos do site para `public/` e publica essa pasta. Vídeos de `social/`, `ads/`, `tools/` e o `.zip` ficam fora do ar.
+- Arquivo novo que o site precise usar (ex.: outra pasta de imagens) tem que entrar no `build.sh`.
+- Ao mudar CSS ou JS, aumente o `?v=` nas tags dos HTML (o navegador guarda esses arquivos por 7 dias).
+- Fontes Poppins e Inter ficam em `fonts/` (sem Google Fonts: mais rápido e melhor para a LGPD).
