@@ -28,7 +28,7 @@ window.SITE_CONFIG = {
   googleAvaliacao: "",
 
   // Medição (só carregam depois que o visitante aceita os cookies)
-  ga4Id: "G-KXY665JVME",
+  ga4Id: "G-NLT19T5M0P",
   metaPixelId: "1101102572523090",
 
   // Página de memes: por quantas horas cada vídeo fica no site
