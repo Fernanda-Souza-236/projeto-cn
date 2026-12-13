@@ -168,6 +168,7 @@
       S.obs ? (S.servico === "Dúvida" ? "*Dúvida:* " : "*Obs.:* ") + S.obs.replace(/^CNH: /, "CNH ") : null
     ].filter(function (l) { return l !== null; }).join("\n");
     track("generate_lead", { method: "assistente", servico: S.servico, uf: S.uf, categoria: S.cat || "" });
+    track("contact", { method: "whatsapp", local: "assistente" });
     window.open(FS.whatsLink ? FS.whatsLink(msg) : "#", "_blank", "noopener");
     if (FS.confetti) FS.confetti();
     say(["Prontinho, " + esc(S.nome.split(" ")[0]) + "! 🎉", "O WhatsApp abriu com tudo preenchido. É só apertar <b>enviar</b> que a " + esc(first) + " te responde 💚"]);

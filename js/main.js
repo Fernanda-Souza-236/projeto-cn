@@ -277,6 +277,7 @@
         d.get("mensagem").trim() ? "*Mensagem:* " + d.get("mensagem").trim() : null
       ].filter(function (l) { return l !== null; }).join("\n");
       track("generate_lead", { method: "formulario", servico: d.get("servico"), uf: d.get("uf") });
+      track("contact", { method: "whatsapp", local: "formulario" });
       window.open(whatsLink(msg), "_blank", "noopener");
       confetti();
       toast("Abrindo o WhatsApp... 🚀");
