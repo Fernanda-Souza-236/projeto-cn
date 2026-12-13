@@ -1,7 +1,9 @@
 /* =========================================================
    Consentimento de cookies (LGPD) + Google Analytics 4 + Pixel da Meta
-   - Nada de rastreamento antes do "Aceitar".
-   - Google Consent Mode v2 começa tudo como "negado".
+   - Google Consent Mode v2 (avançado): começa tudo como "negado".
+     Sem "Aceitar", o GA4 recebe só sinais anônimos SEM cookies
+     (o Google usa isso para estimar as conversões que faltam).
+   - O Pixel da Meta só carrega depois do "Aceitar".
    - window.track(evento, dados) envia para GA4 e Pixel ao mesmo tempo.
    ========================================================= */
 (function () {
@@ -21,19 +23,21 @@
     wait_for_update: 500
   });
 
+  /* GA4 carrega já, em modo sem cookies até o "Aceitar" */
+  if (C.ga4Id) {
+    var g = document.createElement("script");
+    g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=" + C.ga4Id;
+    document.head.appendChild(g);
+    gtag("js", new Date());
+    gtag("config", C.ga4Id, { anonymize_ip: true });
+  }
+
   var loaded = false;
   function loadTrackers() {
     if (loaded) return; loaded = true;
     gtag("consent", "update", {
       ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted", analytics_storage: "granted"
     });
-    if (C.ga4Id) {
-      var s = document.createElement("script");
-      s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + C.ga4Id;
-      document.head.appendChild(s);
-      gtag("js", new Date());
-      gtag("config", C.ga4Id, { anonymize_ip: true });
-    }
     if (C.metaPixelId) {
       /* Código oficial do Pixel da Meta */
       !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -44,23 +48,25 @@
       window.fbq("init", C.metaPixelId);
       window.fbq("track", "PageView");
     }
-    /* eventos que aconteceram antes do "Aceitar" nesta mesma visita */
-    setTimeout(function () { var q = pending.splice(0); q.forEach(function (ev) { window.track(ev[0], ev[1]); }); }, 0);
+    /* eventos do Pixel que aconteceram antes do "Aceitar" nesta mesma visita */
+    setTimeout(function () { pending.splice(0).forEach(function (ev) { fb(ev[0], ev[1]); }); }, 0);
   }
 
   /* Eventos: GA4 + Pixel */
   var FB_MAP = { generate_lead: "Lead", contact: "Contact", view_memes: "ViewContent", view_content: "ViewContent" };
   var pending = [];
+  function fb(name, params) {
+    try {
+      if (!window.fbq) return;
+      if (FB_MAP[name]) window.fbq("track", FB_MAP[name], params);
+      else window.fbq("trackCustom", name, params);
+    } catch (e) {}
+  }
   window.track = function (name, params) {
     params = params || {};
+    try { gtag("event", name, params); } catch (e) {}
     if (!loaded) { if (pending.length < 30) pending.push([name, params]); return; }
-    try { if (loaded) gtag("event", name, params); } catch (e) {}
-    try {
-      if (loaded && window.fbq) {
-        if (FB_MAP[name]) window.fbq("track", FB_MAP[name], params);
-        else window.fbq("trackCustom", name, params);
-      }
-    } catch (e) {}
+    fb(name, params);
   };
 
   /* Banner */
